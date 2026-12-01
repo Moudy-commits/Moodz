@@ -21,7 +21,7 @@
     </nav>
 
     <section class="workspace">
-      <aside class="panel library" id="libraryPanel">
+      <aside class="panel library">
         <div class="panel-heading"><div><small>PROJECT</small><h2>Template scenes</h2></div><button id="addSceneBtn" class="icon-btn" title="Add scene">+</button></div>
         <div id="sceneList" class="scene-list"></div>
       </aside>
@@ -29,16 +29,14 @@
       <section class="canvas-area">
         <div id="plannerView" class="view active">
           <div class="canvas-toolbar">
-            <label>Format
-              <select id="formatSelect"><option value="1080x1920">TikTok 9:16</option><option value="1080x1080">Square 1:1</option><option value="1920x1080">Landscape 16:9</option></select>
-            </label>
+            <label>Format <select id="formatSelect"><option value="1080x1920">TikTok 9:16</option><option value="1080x1080">Square 1:1</option><option value="1920x1080">Landscape 16:9</option></select></label>
             <label>Scene duration <span><input id="durationInput" type="number" min="1" max="30" value="3"> sec</span></label>
           </div>
           <div class="phone-frame" id="phoneFrame">
-            <div class="safe-zone"></div>
-            <div id="canvasScene" class="canvas-preview">
-              <div id="canvasText" class="canvas-text">Your headline</div>
-              <div id="canvasSubtext" class="canvas-subtext">Your supporting text</div>
+            <div id="canvasScene" class="canvas-preview aurora center">
+              <img id="canvasMedia" class="canvas-media" alt="">
+              <div class="canvas-copy"><div id="canvasText" class="canvas-text">Your headline</div><div id="canvasSubtext" class="canvas-subtext">Your supporting text</div></div>
+              <div class="safe-zone"></div>
               <div class="progress-line"><span></span><span></span><span></span></div>
             </div>
           </div>
@@ -54,13 +52,46 @@
         <div id="exportView" class="view"><div class="view-header"><div><small>FINAL REVIEW</small><h2>Export checklist</h2></div><strong id="checkProgress">0%</strong></div><div id="checklist" class="checklist"></div></div>
       </section>
 
-      <aside id="inspector" class="panel inspector">
-        <div class="panel-heading"><div><small>SCENE</small><h2>Details</h2></div></div>
-        <label>Headline<textarea id="headlineInput" rows="3">Your headline</textarea></label>
-        <label>Supporting text<textarea id="subtitleInput" rows="3">Your supporting text</textarea></label>
-        <label>Background style<select id="styleSelect"><option value="aurora">Aurora</option><option value="sunset">Sunset</option><option value="mint">Mint</option><option value="paper">Paper</option><option value="midnight">Midnight</option></select></label>
-        <label>Text position<select id="positionSelect"><option value="center">Center</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
-        <div class="label-row"><label class="toggle"><input id="safeToggle" type="checkbox" checked><span></span> Safe zone</label></div>
+      <aside class="panel inspector">
+        <div class="panel-heading"><div><small>SCENE</small><h2>Editing</h2></div></div>
+        <div class="editing-tabs" role="tablist">
+          <button class="editing-tab active" data-panel="textPanel">Text</button>
+          <button class="editing-tab" data-panel="mediaPanel">Media</button>
+          <button class="editing-tab" data-panel="audioPanel">Audio</button>
+          <button class="editing-tab" data-panel="effectsPanel">Effects</button>
+        </div>
+
+        <div id="textPanel" class="editing-panel active">
+          <label>Headline<textarea id="headlineInput" rows="3">Your headline</textarea></label>
+          <label>Supporting text<textarea id="subtitleInput" rows="3">Your supporting text</textarea></label>
+          <div class="two-cols"><label>Font<select id="fontSelect"><option>Inter</option><option>Georgia</option><option>Arial</option><option>Impact</option></select></label><label>Size<input id="fontSizeInput" type="number" min="12" max="60" value="26"></label></div>
+          <div class="two-cols"><label>Text color<input id="textColorInput" type="color" value="#ffffff"></label><label>Position<select id="positionSelect"><option value="center">Center</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label></div>
+          <label>Alignment<select id="alignSelect"><option value="center">Center</option><option value="left">Left</option><option value="right">Right</option></select></label>
+        </div>
+
+        <div id="mediaPanel" class="editing-panel">
+          <label>Upload image<input id="mediaUpload" type="file" accept="image/*"></label>
+          <button id="removeMediaBtn" class="full-btn">Remove image</button>
+          <label>Image fit<select id="mediaFitSelect"><option value="cover">Fill / Cover</option><option value="contain">Fit</option></select></label>
+          <label>Image opacity<input id="mediaOpacityInput" type="range" min="20" max="100" value="100"></label>
+          <label>Background style<select id="styleSelect"><option value="aurora">Aurora</option><option value="sunset">Sunset</option><option value="mint">Mint</option><option value="paper">Paper</option><option value="midnight">Midnight</option></select></label>
+        </div>
+
+        <div id="audioPanel" class="editing-panel">
+          <label>Upload audio<input id="audioUpload" type="file" accept="audio/*"></label>
+          <div class="audio-actions"><button id="playAudioBtn" class="full-btn">Play</button><button id="removeAudioBtn" class="full-btn">Remove</button></div>
+          <label>Volume<input id="volumeInput" type="range" min="0" max="100" value="70"></label>
+          <label>Fade in (seconds)<input id="fadeInput" type="number" min="0" max="10" value="0"></label>
+          <audio id="sceneAudio" controls></audio>
+        </div>
+
+        <div id="effectsPanel" class="editing-panel">
+          <label>Entrance animation<select id="animationSelect"><option value="none">None</option><option value="fade">Fade in</option><option value="slide-up">Slide up</option><option value="zoom">Zoom in</option></select></label>
+          <label>Filter<select id="filterSelect"><option value="none">None</option><option value="warm">Warm</option><option value="cool">Cool</option><option value="bw">Black & white</option><option value="vintage">Vintage</option></select></label>
+          <label>Overlay color<input id="overlayColorInput" type="color" value="#000000"></label>
+          <label>Overlay strength<input id="overlayInput" type="range" min="0" max="80" value="0"></label>
+          <label class="toggle"><input id="safeToggle" type="checkbox" checked><span></span> Safe zone</label>
+        </div>
       </aside>
     </section>
   </main>

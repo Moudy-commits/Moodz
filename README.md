@@ -1,26 +1,19 @@
 # Moodz Template Studio
 
-A mobile-first browser workspace for planning, previewing, organizing, and preparing CapCut/TikTok templates.
+A browser-based template planning and preview workspace for TikTok and CapCut creators.
 
-## Features
+## Editing tools
 
-- Scene-based template planner
-- Vertical, square, and landscape canvas preview
-- Saved scenes with browser local storage
-- Scene-by-scene slideshow preview
-- Curated creator resource directory
-- Final export checklist
+- Text: headline, subtitle, font, size, color, alignment, and position
+- Media: local image upload, fit, and opacity
+- Audio: local audio upload, playback, volume, and removal
+- Effects: entrances, filters, overlays, and safe zone
+- Scene planning, slideshow preview, resources, and export checklist
 
 ## Run locally
-
-Open `index.html` in a browser, or serve the folder:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then visit <http://localhost:8000>.
-
-## Data
-
-Project scenes are stored locally in the browser. No account or server is required.
+Visit <http://localhost:8000>. Uploaded media and audio stay in the browser; project scenes are saved in local storage.
