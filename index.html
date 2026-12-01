@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moodz Template Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">M</span><div><strong>Moodz</strong><small>Template Studio</small></div></div>
+      <div class="top-actions"><button id="newProjectBtn" class="btn ghost">New</button><button id="saveBtn" class="btn primary">Save project</button></div>
+    </header>
+
+    <nav class="tabs" aria-label="Workspace">
+      <button class="tab active" data-view="planner">Planner</button>
+      <button class="tab" data-view="preview">Preview</button>
+      <button class="tab" data-view="resources">Resources</button>
+      <button class="tab" data-view="export">Export check</button>
+    </nav>
+
+    <section class="workspace">
+      <aside class="panel library" id="libraryPanel">
+        <div class="panel-heading"><div><small>PROJECT</small><h2>Template scenes</h2></div><button id="addSceneBtn" class="icon-btn" title="Add scene">+</button></div>
+        <div id="sceneList" class="scene-list"></div>
+      </aside>
+
+      <section class="canvas-area">
+        <div id="plannerView" class="view active">
+          <div class="canvas-toolbar">
+            <label>Format
+              <select id="formatSelect"><option value="1080x1920">TikTok 9:16</option><option value="1080x1080">Square 1:1</option><option value="1920x1080">Landscape 16:9</option></select>
+            </label>
+            <label>Scene duration <span><input id="durationInput" type="number" min="1" max="30" value="3"> sec</span></label>
+          </div>
+          <div class="phone-frame" id="phoneFrame">
+            <div class="safe-zone"></div>
+            <div id="canvasScene" class="canvas-preview">
+              <div id="canvasText" class="canvas-text">Your headline</div>
+              <div id="canvasSubtext" class="canvas-subtext">Your supporting text</div>
+              <div class="progress-line"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="previewView" class="view preview-view">
+          <div class="preview-phone"><div id="previewContent"><span id="previewNumber">1</span><h1 id="previewTitle">Your headline</h1><p id="previewSubtitle">Your supporting text</p></div></div>
+          <div class="preview-controls"><button id="prevBtn" class="icon-btn">‹</button><div><strong id="previewCount">1 / 1</strong><small>Scene preview</small></div><button id="nextBtn" class="icon-btn">›</button></div>
+        </div>
+
+        <div id="resourcesView" class="view"><div class="view-header"><div><small>ASSET HUB</small><h2>Creator resources</h2></div></div><div id="resourceGrid" class="resource-grid"></div></div>
+
+        <div id="exportView" class="view"><div class="view-header"><div><small>FINAL REVIEW</small><h2>Export checklist</h2></div><strong id="checkProgress">0%</strong></div><div id="checklist" class="checklist"></div></div>
+      </section>
+
+      <aside id="inspector" class="panel inspector">
+        <div class="panel-heading"><div><small>SCENE</small><h2>Details</h2></div></div>
+        <label>Headline<textarea id="headlineInput" rows="3">Your headline</textarea></label>
+        <label>Supporting text<textarea id="subtitleInput" rows="3">Your supporting text</textarea></label>
+        <label>Background style<select id="styleSelect"><option value="aurora">Aurora</option><option value="sunset">Sunset</option><option value="mint">Mint</option><option value="paper">Paper</option><option value="midnight">Midnight</option></select></label>
+        <label>Text position<select id="positionSelect"><option value="center">Center</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+        <div class="label-row"><label class="toggle"><input id="safeToggle" type="checkbox" checked><span></span> Safe zone</label></div>
+      </aside>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
